@@ -19,7 +19,7 @@ export function withBasePath(path: string | null | undefined): string | null {
 export const siteConfig: SiteConfig = {
   name: "Your Name",
   roles: "Developer, Designer, Builder",
-  siteUrl: "https://mizusumi.com/dotfolio",
+  siteUrl: "https://example.com",
   description: "A minimalist monochrome opening screen with an animated dot-matrix particle portrait.",
   locale: "en_US",
 };

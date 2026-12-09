@@ -26,7 +26,7 @@
 - **动态点阵粒子画布** — 背景点阵以斜向波纹缓缓流动，加载时汇聚成你的图像，静止时柔和闪烁。
 - **纯粹首页开屏** — 仅保留一屏极简开屏（标题 + 简介 + 动态点阵粒子图），配置集中在 `app/site.config.ts`，可直接作为极简名片页或在此基础上自由扩展。
 - **自动浅色 / 深色模式与无障碍** — 自动跟随系统 `prefers-color-scheme`，支持 `prefers-reduced-motion` 减弱动态效果。
-- **纯静态导出，开箱部署 GitHub Pages** — 内置 GitHub Actions 工作流，自动兼容根路径主页（`username.github.io`）与子路径项目页（`username.github.io/dotfolio`）。
+- **纯静态导出** — 构建输出纯静态文件到 `out/`，可部署到任意静态托管或自有服务器（支持可选 `NEXT_PUBLIC_BASE_PATH` 子路径）。
 
 ---
 
@@ -57,17 +57,7 @@ npm run dev
 
 ## 部署
 
-### GitHub Pages（内置自动部署）
-
-1. 将仓库推送到你的 GitHub（可以是 `<username>.github.io` 或普通项目仓库）。
-2. 进入仓库的 **Settings → Pages → Build and deployment**，将 **Source** 选择为 **GitHub Actions**。
-3. 推送到 `main` 分支（或在 **Actions** 中手动运行 **Deploy to GitHub Pages**）即可自动发布。
-
-> 小技巧：部署完成后，可以直接在 GitHub 网页端替换 `public/portrait/` 中的图片并提交到 `main`，GitHub Actions 会自动重新构建并更新线上页面。
-
-### 其他静态托管平台（Vercel / Cloudflare Pages / Netlify / Nginx）
-
-执行 `npm run build`，将生成的 `out/` 目录作为静态站点发布即可。
+执行 `npm run build`，将生成的 `out/` 目录作为静态站点发布到任意静态托管平台（Vercel / Cloudflare Pages / Netlify / Nginx 等）即可。
 
 如果部署在子路径下（例如 `https://example.com/home`），构建时传入环境变量：
 
@@ -94,11 +84,9 @@ NEXT_PUBLIC_BASE_PATH=/home npm run build
 ├── scripts/
 │   ├── portrait-manifest.mjs    # 扫描 public/portrait/ 并计算内容哈希
 │   └── dev.mjs                  # 监听 public/portrait/ 并启动 next dev
-├── tests/
-│   ├── particle-field.test.mjs  # 粒子与自动抠图单元测试
-│   └── portrait-manifest.test.mjs
-└── .github/workflows/
-    └── deploy-pages.yml         # GitHub Pages 自动构建部署
+└── tests/
+    ├── particle-field.test.mjs  # 粒子与自动抠图单元测试
+    └── portrait-manifest.test.mjs
 ```
 
 ## 常用命令

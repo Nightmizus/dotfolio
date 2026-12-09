@@ -26,7 +26,7 @@
 - **Interactive Dot-Matrix Canvas** — Background dots drift in curved diagonal waves, assemble into your portrait on load, and subtly twinkle while idle.
 - **Pure Hero Opening Screen** — Minimal full-viewport hero layout (`name` + `roles` + dot-matrix portrait) with a single tiny config file (`app/site.config.ts`). Easy to use as-is or extend with your own sections below.
 - **Light & Dark Monochrome Theme** — Follows system `prefers-color-scheme` and respects `prefers-reduced-motion`.
-- **Static Export & Zero-Config GitHub Pages** — Builds into pure static HTML/CSS/JS (`out/`), automatically handles project-page `basePath`, and ships with a ready-to-use GitHub Actions Pages workflow.
+- **Static Export Ready** — Builds into pure static HTML/CSS/JS (`out/`), deployable on any static host or server (with optional `NEXT_PUBLIC_BASE_PATH` support).
 
 ---
 
@@ -57,17 +57,7 @@ Open [`app/site.config.ts`](app/site.config.ts) and update `name`, `roles`, `sit
 
 ## Deployment
 
-### GitHub Pages (Included Workflow)
-
-1. Push your repository to GitHub (either as `<username>.github.io` or as a project repository like `<username>/dotfolio`).
-2. Go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or trigger **Deploy to GitHub Pages** manually under **Actions**).
-
-> Tip: You can swap the image directly from the GitHub web UI by replacing the file in `public/portrait/` and committing to `main` — GitHub Actions will rebuild and deploy automatically.
-
-### Any Static Host (Vercel, Cloudflare Pages, Netlify, Nginx)
-
-Run `npm run build` and serve the generated `out/` directory.
+Run `npm run build` and serve the generated `out/` directory on any static host (Vercel, Cloudflare Pages, Netlify, Nginx, etc.).
 
 If deploying under a subpath (e.g. `https://example.com/home`), set:
 
@@ -94,11 +84,9 @@ NEXT_PUBLIC_BASE_PATH=/home npm run build
 ├── scripts/
 │   ├── portrait-manifest.mjs    # Scans public/portrait/ & computes content hashes
 │   └── dev.mjs                  # Watches public/portrait/ + launches next dev
-├── tests/
-│   ├── particle-field.test.mjs  # Particle physics, containRect & auto-masking tests
-│   └── portrait-manifest.test.mjs
-└── .github/workflows/
-    └── deploy-pages.yml         # Automated GitHub Pages deployment
+└── tests/
+    ├── particle-field.test.mjs  # Particle physics, containRect & auto-masking tests
+    └── portrait-manifest.test.mjs
 ```
 
 ## Scripts
