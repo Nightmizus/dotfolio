@@ -2,7 +2,7 @@
 
 # dotfolio
 
-**极简黑白动态点阵粒子头像个人主页模板 — 只需把任意图片放进 `public/portrait/`，即可自动生成主页粒子图像。**
+**极简全屏黑白动态点阵粒子开屏主页 — 只需把任意图片放进 `public/portrait/`，即可自动生成动态点阵粒子图像。**
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
@@ -17,14 +17,14 @@
 
 ## 特性
 
-- **拖入即换图（零代码改动）** — 把任意图片（`.png` / `.jpg` / `.jpeg` / `.webp` / `.avif` / `.gif` / `.svg`）放进 `public/portrait/` 即可更换主页粒子图，浏览器标签页图标（Favicon）同步更新，并自动附加内容哈希防止缓存失效。
+- **拖入即换图（零代码改动）** — 把任意图片（`.png` / `.jpg` / `.jpeg` / `.webp` / `.avif` / `.gif` / `.svg`）放进 `public/portrait/` 即可更换点阵粒子图，浏览器标签页图标（Favicon）同步更新，并自动附加内容哈希防止缓存失效。
 - **全自动轮廓抠图与等比适配** — 支持任意分辨率和任意宽高比，不会拉伸变形：
   - **透明背景图（PNG / WebP / SVG）**：直接使用图片自身的 Alpha 透明通道；
   - **纯色背景图（白底 / 黑底等）**：自动识别并去除外围纯色背景，同时对边缘做抗锯齿柔化；
   - **满画幅照片 / 插画**：完整保留画面并对四角与边缘做柔和羽化，自然融入背景点阵；
   - **可选自定义遮罩**：如需像素级手工精细抠图，可在同目录额外放置 `<图片名>-mask.png` 或通用 `mask.png`。
-- **交互式点阵粒子画布** — 背景点阵以斜向波纹缓缓流动，加载时汇聚成你的头像/插画，静止时柔和闪烁，向下滚动页面时平滑散开回归背景。
-- **单文件站点配置** — 修改 `app/site.config.ts` 即可配置名称、简介、网站列表、项目列表、联系方式、友链和 SEO 元信息。
+- **动态点阵粒子画布** — 背景点阵以斜向波纹缓缓流动，加载时汇聚成你的图像，静止时柔和闪烁。
+- **纯粹首页开屏** — 仅保留一屏极简开屏（标题 + 简介 + 动态点阵粒子图），配置集中在 `app/site.config.ts`，可直接作为极简名片页或在此基础上自由扩展。
 - **自动浅色 / 深色模式与无障碍** — 自动跟随系统 `prefers-color-scheme`，支持 `prefers-reduced-motion` 减弱动态效果。
 - **纯静态导出，开箱部署 GitHub Pages** — 内置 GitHub Actions 工作流，自动兼容根路径主页（`username.github.io`）与子路径项目页（`username.github.io/dotfolio`）。
 
@@ -41,7 +41,7 @@ npm run dev
 
 浏览器打开 `http://localhost:3000` 即可预览。
 
-### 1. 更换主页图片
+### 1. 更换开屏图片
 
 1. 删除 `public/portrait/` 中的示例图片。
 2. 将你的图片放入 `public/portrait/`（任意文件名、任意常见格式）。
@@ -49,15 +49,9 @@ npm run dev
    - 如果目录中有多张图片，优先选用名为 `portrait.<后缀>` 的文件，否则按文件名排序取第一张。
 3. *（可选）* 如需手动指定抠图范围，在同目录放一张灰度遮罩图（白色=前景，黑色=背景），命名为 `<图片名>-mask.png` 或 `mask.png`。
 
-### 2. 修改个人资料与链接
+### 2. 修改标题与简介
 
-编辑 [`app/site.config.ts`](app/site.config.ts)，按需修改：
-
-- `name`、`roles`、`scrollPrompt`
-- `websites`（网站列表）与 `projects`（项目列表）
-- `contact`（邮箱与社交链接）
-- `friends`（友链）与 `footer`（页脚版权和源码链接）
-- `siteUrl` 与 `description`（SEO / 分享卡片信息）
+编辑 [`app/site.config.ts`](app/site.config.ts)，按需修改 `name`、`roles`、`siteUrl` 和 `description`。
 
 ---
 
@@ -69,7 +63,7 @@ npm run dev
 2. 进入仓库的 **Settings → Pages → Build and deployment**，将 **Source** 选择为 **GitHub Actions**。
 3. 推送到 `main` 分支（或在 **Actions** 中手动运行 **Deploy to GitHub Pages**）即可自动发布。
 
-> 小技巧：部署完成后，后续甚至可以直接在 GitHub 网页端替换 `public/portrait/` 中的图片并提交到 `main`，GitHub Actions 会自动重新扫描、构建并更新线上主页。
+> 小技巧：部署完成后，可以直接在 GitHub 网页端替换 `public/portrait/` 中的图片并提交到 `main`，GitHub Actions 会自动重新构建并更新线上页面。
 
 ### 其他静态托管平台（Vercel / Cloudflare Pages / Netlify / Nginx）
 
@@ -88,12 +82,12 @@ NEXT_PUBLIC_BASE_PATH=/home npm run build
 ```text
 ├── public/
 │   ├── favicon.svg              # public/portrait/ 为空时的兜底图标
-│   └── portrait/                # 把主页图片（及可选遮罩）放到这里
+│   └── portrait/                # 把开屏图片（及可选遮罩）放到这里
 ├── app/
-│   ├── site.config.ts           # 站点信息、链接、友链与 SEO 配置
+│   ├── site.config.ts           # 标题、简介与 SEO 元信息配置
 │   ├── dot-background.tsx       # Canvas 点阵粒子渲染组件
 │   ├── particle-field.ts        # 点阵排布、波纹算法、等比适配与自动抠图
-│   ├── page.tsx                 # 主页视图
+│   ├── page.tsx                 # 全屏开屏主页
 │   ├── layout.tsx               # 根布局与动态图标/元数据
 │   ├── globals.css              # 黑白极简浅色/深色样式
 │   └── portrait.generated.json  # 自动生成的图片清单（无需手改）

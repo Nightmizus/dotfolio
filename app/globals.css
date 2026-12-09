@@ -7,14 +7,9 @@
   --bg: #ffffff;
   --text: #1f1f1f;
   --muted: #696969;
-  --line: #d1d1d1;
-  --line-strong: #858585;
-  --panel: #f5f5f5;
-  --panel2: #ebebeb;
   --selection: #c9c9c9;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
     Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,10 +17,6 @@
     --bg: #010409;
     --text: #f5f5f5;
     --muted: #a0a0a0;
-    --line: #383838;
-    --line-strong: #686868;
-    --panel: #161616;
-    --panel2: #242424;
     --selection: #484848;
   }
 }
@@ -36,8 +27,6 @@
 
 html {
   background: var(--bg);
-  scroll-padding-top: 32px;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -52,16 +41,6 @@ body {
 ::selection {
   background: var(--selection);
   color: var(--text);
-}
-
-a {
-  color: inherit;
-}
-
-:where(a, button, summary, input, select):focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 5px;
-  border-radius: 2px;
 }
 
 .homepage {
@@ -84,23 +63,8 @@ a {
   user-select: none;
 }
 
-.homepage :where(h1, h2, p, ul) {
+.homepage :where(h1, p) {
   margin: 0;
-}
-
-.homepage a,
-.homepage summary {
-  text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 22%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-@media (hover: hover) {
-  .homepage a:hover,
-  .homepage summary:hover {
-    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
-  }
 }
 
 .introduction {
@@ -129,109 +93,6 @@ a {
   line-height: 1.75;
 }
 
-.homepage .scroll-prompt {
-  display: inline-block;
-  margin-top: 36px;
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.scroll-prompt span {
-  display: inline-block;
-  margin-left: 8px;
-}
-
-.homepage-content {
-  width: min(640px, calc(100% - 48px));
-  margin-inline: auto;
-  padding-block: 80px 32px;
-}
-
-.directory {
-  display: grid;
-  grid-template-columns: repeat(2, fit-content(17em));
-  justify-content: space-between;
-  align-items: start;
-  gap: 24px;
-}
-
-.homepage h2 {
-  margin-bottom: 20px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.text-list {
-  display: grid;
-  gap: 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.text-list p {
-  margin-top: 3px;
-  color: var(--muted);
-}
-
-.connect {
-  margin-top: 64px;
-}
-
-.social-links {
-  margin-top: 12px;
-}
-
-.homepage-footer {
-  display: grid;
-  gap: 16px;
-  margin-top: 96px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer-friends,
-.footer-friends ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
-}
-
-.homepage .footer-friends h2 {
-  margin: 0;
-  font-size: inherit;
-}
-
-.footer-friends ul {
-  padding: 0;
-  list-style: none;
-}
-
-.footer-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-}
-
-.skip-link {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 100;
-  padding: 6px 12px;
-  transform: translateY(calc(-100% - 16px));
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
 @media (max-width: 800px) {
   .introduction-space {
     display: none;
@@ -244,10 +105,6 @@ a {
   .introduction-roles {
     max-width: 36em;
     font-size: 15px;
-  }
-
-  .homepage-content {
-    padding-top: 48px;
   }
 }
 
@@ -262,40 +119,5 @@ a {
   .introduction-copy {
     grid-row: 2;
     padding-bottom: max(20px, env(safe-area-inset-bottom));
-  }
-
-  .homepage .scroll-prompt {
-    margin-top: 20px;
-  }
-
-  .directory {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .homepage h2 {
-    margin-bottom: 16px;
-  }
-
-  .text-list {
-    gap: 20px;
-  }
-
-  .text-list p {
-    max-width: 32em;
-  }
-
-  .connect {
-    margin-top: 48px;
-  }
-
-  .homepage-footer {
-    margin-top: 64px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }
