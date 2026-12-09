@@ -1,0 +1,33 @@
+{
+  "name": "dotfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimalist monochrome personal homepage template with an interactive dot-matrix particle portrait — drop any image into public/portrait/ to customize.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sync:portrait": "node scripts/portrait-manifest.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/portrait-manifest.mjs && next build",
+    "start": "next start",
+    "test": "node --test tests/particle-field.test.mjs tests/portrait-manifest.test.mjs",
+    "lint": "eslint . --ignore-pattern .next --ignore-pattern out"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3"
+  }
+}
